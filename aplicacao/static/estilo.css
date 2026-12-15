@@ -1,0 +1,21 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f3f5f8; color: #1f2933; }
+main { max-width: 960px; margin: 0 auto; padding: 32px 16px; }
+header h1 { margin: 0 0 8px; font-size: 1.6rem; }
+header p { margin: 0 0 24px; color: #52606d; }
+.grade { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 720px) { .grade { grid-template-columns: 1fr; } }
+.cartao { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+label { display: block; font-size: .9rem; margin-bottom: 12px; color: #323f4b; }
+input, select { width: 100%; margin-top: 4px; padding: 8px 10px; border: 1px solid #cbd2d9; border-radius: 8px; font-size: 1rem; }
+button { width: 100%; padding: 10px; border: 0; border-radius: 8px; background: #1f6feb; color: #fff; font-size: 1rem; cursor: pointer; }
+button:hover { background: #1858c4; }
+.resultado { border-radius: 10px; padding: 20px; text-align: center; color: #fff; }
+.resultado .rotulo, .resultado .faixa { display: block; }
+.resultado .valor { display: block; font-size: 2.6rem; font-weight: 700; margin: 6px 0; }
+.risco-baixo { background: #2f9e44; }
+.risco-medio { background: #e67700; }
+.risco-alto { background: #c92a2a; }
+.erros { background: #fff5f5; border: 1px solid #ffa8a8; border-radius: 8px; padding: 8px 12px; color: #c92a2a; }
+.nota { color: #52606d; font-size: .9rem; }
+h2 { font-size: 1.1rem; margin-top: 24px; }

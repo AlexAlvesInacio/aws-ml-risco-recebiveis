@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Risco de atraso de títulos a receber</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Risco de atraso de títulos a receber</h1>
+      <p>Informe as características do título e do cliente para estimar a probabilidade de pagamento em atraso.</p>
+    </header>
+
+    <div class="grade">
+      <form method="post" class="cartao">
+        {% for nome, (tipo, minimo, maximo, rotulo) in campos.items() %}
+        <label>{{ rotulo }}
+          <input type="number" name="{{ nome }}" step="any" min="{{ minimo }}" max="{{ maximo }}"
+                 value="{{ valores.get(nome, '') }}" required>
+        </label>
+        {% endfor %}
+        <label>Forma de pagamento
+          <select name="forma_pagamento">
+            {% for op in opcoes.forma_pagamento %}
+            <option value="{{ op }}" {% if valores.get('forma_pagamento') == op %}selected{% endif %}>{{ op|capitalize }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>Segmento do cliente
+          <select name="segmento">
+            {% for op in opcoes.segmento %}
+            <option value="{{ op }}" {% if valores.get('segmento') == op %}selected{% endif %}>{{ op|capitalize }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <button type="submit">Calcular risco</button>
+      </form>
+
+      <section class="cartao">
+        {% if erros %}
+          <div class="erros">
+            {% for e in erros %}<p>{{ e }}</p>{% endfor %}
+          </div>
+        {% elif resultado %}
+          <div class="resultado risco-{{ resultado.faixa_risco }}">
+            <span class="rotulo">Probabilidade de atraso</span>
+            <span class="valor">{{ '%.1f'|format(resultado.probabilidade_atraso * 100) }}%</span>
+            <span class="faixa">Risco {{ {'baixo': 'baixo', 'medio': 'médio', 'alto': 'alto'}[resultado.faixa_risco] }}</span>
+          </div>
+          <p class="nota">Acima de {{ '%.0f'|format(resultado.limiar * 100) }}% o título entra na lista de acompanhamento da cobrança.</p>
+        {% else %}
+          <p class="nota">Preencha o formulário para ver o resultado.</p>
+        {% endif %}
+
+        {% if metricas %}
+        <h2>Sobre o modelo</h2>
+        <p class="nota">Algoritmo: {{ metricas.modelo_escolhido|replace('_', ' ') }}.
+          ROC AUC no teste: {{ metricas.teste.roc_auc }}.
+          Treinado com {{ metricas.qtd_treino }} títulos sintéticos.
+          Detalhes em <a href="{{ url_for('info_modelo') }}">/api/v1/modelo</a>.</p>
+        {% endif %}
+      </section>
+    </div>
+  </main>
+</body>
+</html>

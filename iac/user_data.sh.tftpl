@@ -1,0 +1,40 @@
+#!/bin/bash
+# Script executado uma única vez no primeiro boot da EC2.
+# O log completo fica em /var/log/cloud-init-output.log
+set -euxo pipefail
+
+dnf update -y
+dnf install -y python3.12 python3.12-pip
+
+# Copia o código da aplicação do S3
+mkdir -p /opt/app
+aws s3 sync s3://${bucket}/aplicacao /opt/app
+cd /opt/app
+
+# Ambiente virtual com as versões fixadas no requirements.txt
+python3.12 -m venv .venv
+.venv/bin/pip install --upgrade pip
+.venv/bin/pip install -r requirements.txt
+
+# Gera os dados sintéticos e treina o modelo na própria máquina,
+# garantindo a mesma versão do scikit-learn no treino e na API
+.venv/bin/python ml/gera_dados.py
+.venv/bin/python ml/treina_modelo.py
+
+# Serviço do systemd: sobe a API no boot e reinicia em caso de falha
+cat > /etc/systemd/system/api-risco.service <<'UNIT'
+[Unit]
+Description=API de risco de atraso de titulos
+After=network-online.target
+
+[Service]
+WorkingDirectory=/opt/app
+ExecStart=/opt/app/.venv/bin/gunicorn -w 2 -b 0.0.0.0:5000 app:app
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+
+systemctl daemon-reload
+systemctl enable --now api-risco

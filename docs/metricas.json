@@ -1,0 +1,43 @@
+{
+  "modelo_escolhido": "gradient_boosting",
+  "treinado_em": "2026-12-15T00:23:22+00:00",
+  "versao_scikit_learn": "1.10.0",
+  "qtd_treino": 16000,
+  "qtd_teste": 4000,
+  "taxa_atraso_base": 0.246,
+  "validacao_cruzada": {
+    "regressao_logistica": {
+      "roc_auc_media": 0.7506,
+      "roc_auc_desvio": 0.0067
+    },
+    "gradient_boosting": {
+      "roc_auc_media": 0.7515,
+      "roc_auc_desvio": 0.008
+    }
+  },
+  "teste": {
+    "roc_auc": 0.7581,
+    "precisao_media_pr": 0.5298,
+    "brier": 0.154,
+    "limiar": 0.26,
+    "precisao": 0.4353,
+    "recall": 0.6565,
+    "f1": 0.5235,
+    "matriz_confusao": {
+      "verdadeiro_negativo": 2178,
+      "falso_positivo": 838,
+      "falso_negativo": 338,
+      "verdadeiro_positivo": 646
+    }
+  },
+  "importancia_variaveis": {
+    "pct_atraso_12m": 0.1358,
+    "uso_limite_pct": 0.0606,
+    "forma_pagamento": 0.0207,
+    "valor_titulo": 0.02,
+    "tempo_cliente_meses": 0.0131,
+    "prazo_dias": 0.0084,
+    "segmento": 0.0022,
+    "qtd_titulos_12m": 0.0008
+  }
+}
